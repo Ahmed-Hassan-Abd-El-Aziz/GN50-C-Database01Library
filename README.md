@@ -3,6 +3,17 @@ the pull request from `Assignment` into `Dev` is where the review happens.
 
 # Library Management System — Database 01 (ERD)
 
+## Source
+
+`Library Management System.docx` in the course Drive, Database 01 > Session 01 [ERD] > Data > Case Study.
+
+## Business rules captured
+
+1. A copy can be borrowed only when its status is available.
+2. A borrow transaction always names one copy and one member.
+3. A late return produces a fine calculated from the number of delayed days, linked to that transaction.
+4. Fines carry an amount, an issue date and a payment status.
+
 The City Library network operates multiple branches across the city. This repository holds the
 database design for the system described in the Database 01 sheet: the requirement text, the
 entities and their attributes, and the entity-relationship diagram. There is no code in this
