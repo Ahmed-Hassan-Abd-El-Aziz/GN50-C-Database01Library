@@ -30,3 +30,17 @@ date, due date, and return date. A borrow transaction involves one book copy and
 member returns a book late, the system calculates a fine based on the number of delayed days. Fines
 have a fine ID, amount, issue date, and payment status, and are linked to the corresponding
 transaction.
+
+## Entities
+
+| Entity | Key | Attributes |
+| --- | --- | --- |
+| Branch | BranchID | Name, Address, Phone, OpeningHours |
+| Librarian | LibrarianID | FullName, Phone, HireDate, Salary, BranchID (FK, one librarian per branch) |
+| Book | ISBN | Title, PublicationYear, Edition, Category |
+| BookCopy | CopyID | ISBN (FK), BranchID (FK), Condition, Status (Available / Borrowed / Damaged / Reserved) |
+| Author | AuthorID | FullName, Nationality, DateOfBirth |
+| BookAuthor | ISBN + AuthorID | (resolves the many-to-many between books and authors) |
+| Member | MembershipID | FullName, DateOfBirth, Email, Phone, MembershipDate |
+| BorrowTransaction | TransactionID | CopyID (FK), MembershipID (FK), BorrowDate, DueDate, ReturnDate |
+| Fine | FineID | TransactionID (FK), Amount, IssueDate, PaymentStatus |
