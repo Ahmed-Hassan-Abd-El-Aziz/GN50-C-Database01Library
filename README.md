@@ -4,3 +4,29 @@ The City Library network operates multiple branches across the city. This reposi
 database design for the system described in the Database 01 sheet: the requirement text, the
 entities and their attributes, and the entity-relationship diagram. There is no code in this
 assignment; the deliverable is the design.
+
+## Requirement (from the sheet)
+
+Each library branch has a unique branch ID, name, address, phone number, and opening hours. Some
+branches are larger and hold more books, while smaller ones focus on specific categories such as
+children's books or research materials. Each branch is managed by one librarian, who oversees daily
+operations. Each librarian has a unique identifier, full name, phone number, hire date and salary.
+
+Every book in the system is uniquely identified by an ISBN number. For each book the system stores
+its title, publication year, edition, and category. Since many books may exist in multiple copies,
+each physical copy is tracked separately through a book copy: each copy has a unique copy ID,
+condition, and current status (available, borrowed, damaged, or reserved). A book copy belongs to a
+specific branch.
+
+Books are written by one or more authors, each with an author ID, full name, nationality, and date
+of birth. A book can have multiple authors, and each author can write many books.
+
+Library members are individuals registered to borrow books. Each member has a membership ID, full
+name, date of birth, email, phone number, and membership date. A member can borrow multiple books
+at different times, and each borrowing is recorded separately.
+
+Every borrowing is stored in a borrow transaction: each transaction has a transaction ID, borrow
+date, due date, and return date. A borrow transaction involves one book copy and one member. When a
+member returns a book late, the system calculates a fine based on the number of delayed days. Fines
+have a fine ID, amount, issue date, and payment status, and are linked to the corresponding
+transaction.
