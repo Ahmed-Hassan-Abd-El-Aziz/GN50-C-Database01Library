@@ -54,3 +54,80 @@ transaction.
   and one member (1:N from both sides).
 - A **BorrowTransaction** can produce a **Fine**; each fine belongs to one transaction (1:1 in
   practice, modelled as 1:N so a transaction can carry more than one fine line if the rules change).
+
+## ERD
+
+```mermaid
+erDiagram
+    LIBRARIAN ||--|| BRANCH : "manages"
+    BRANCH ||--o{ BOOK_COPY : "shelves"
+    BOOK ||--o{ BOOK_COPY : "has copies"
+    BOOK ||--o{ BOOK_AUTHOR : "written by"
+    AUTHOR ||--o{ BOOK_AUTHOR : "writes"
+    MEMBER ||--o{ BORROW_TRANSACTION : "borrows"
+    BOOK_COPY ||--o{ BORROW_TRANSACTION : "is lent in"
+    BORROW_TRANSACTION ||--o{ FINE : "incurs"
+
+    LIBRARIAN {
+        int LibrarianID PK
+        string FullName
+        string Phone
+        date HireDate
+        decimal Salary
+        int BranchID FK
+    }
+    BRANCH {
+        int BranchID PK
+        string Name
+        string Address
+        string Phone
+        string OpeningHours
+    }
+    BOOK {
+        string ISBN PK
+        string Title
+        int PublicationYear
+        string Edition
+        string Category
+    }
+    BOOK_COPY {
+        int CopyID PK
+        string ISBN FK
+        int BranchID FK
+        string Condition
+        string Status
+    }
+    AUTHOR {
+        int AuthorID PK
+        string FullName
+        string Nationality
+        date DateOfBirth
+    }
+    BOOK_AUTHOR {
+        string ISBN PK, FK
+        int AuthorID PK, FK
+    }
+    MEMBER {
+        int MembershipID PK
+        string FullName
+        date DateOfBirth
+        string Email
+        string Phone
+        date MembershipDate
+    }
+    BORROW_TRANSACTION {
+        int TransactionID PK
+        int CopyID FK
+        int MembershipID FK
+        date BorrowDate
+        date DueDate
+        date ReturnDate
+    }
+    FINE {
+        int FineID PK
+        int TransactionID FK
+        decimal Amount
+        date IssueDate
+        string PaymentStatus
+    }
+```
