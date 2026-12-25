@@ -47,3 +47,13 @@ transaction.
 | Member | MembershipID | FullName, DateOfBirth, Email, Phone, MembershipDate |
 | BorrowTransaction | TransactionID | CopyID (FK), MembershipID (FK), BorrowDate, DueDate, ReturnDate |
 | Fine | FineID | TransactionID (FK), Amount, IssueDate, PaymentStatus |
+
+## Relationships
+
+- A **Branch** has one **Librarian** managing it (1:1), and holds many **BookCopies** (1:N).
+- A **Book** has many physical **BookCopies**; each copy belongs to exactly one branch (1:N).
+- A **Book** can have many **Authors** and an author many books (M:N), resolved by **BookAuthor**.
+- A **Member** makes many **BorrowTransactions**; each transaction covers exactly one **BookCopy**
+  and one member (1:N from both sides).
+- A **BorrowTransaction** can produce a **Fine**; each fine belongs to one transaction (1:1 in
+  practice, modelled as 1:N so a transaction can carry more than one fine line if the rules change).
