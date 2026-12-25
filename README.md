@@ -134,3 +134,14 @@ erDiagram
         string PaymentStatus
     }
 ```
+
+## Design notes
+
+- **Book and BookCopy are separate entities.** The ISBN identifies the title; the copy ID identifies
+  the physical object a member actually borrows, and only the copy carries condition, status and a
+  branch.
+- **Borrowing points at a copy, never at a book.** Two members can hold two copies of the same title
+  at once, which only works if the transaction references BookCopy.
+- **BookAuthor resolves the many-to-many** between books and authors, as the sheet describes.
+- **Fines hang off the transaction.** The delayed days are derived from DueDate and ReturnDate, so
+  the fine row stores the money and the status rather than recomputing the reason.
